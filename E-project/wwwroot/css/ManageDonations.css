@@ -1,0 +1,117 @@
+﻿/* ===== Body & Container ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-content {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* ===== Header ===== */
+.page-header h2 {
+    color: #2a7f62;
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* ===== Table ===== */
+.table-container {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+    .table th, .table td {
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .table th {
+        background-color: #e6f2e6;
+        color: #2a7f62;
+        font-weight: 600;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f9f1;
+    }
+
+/* ===== Badges ===== */
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Amount badge */
+.badge-amount {
+    background-color: #27ae60;
+}
+
+/* Payment status badge */
+.badge-status {
+    background-color: #16a085;
+}
+
+/* ===== Circular Delete Button ===== */
+.btn-delete {
+    display: inline-flex;
+    background-color: #e74c3c;
+    color: #fff;
+    padding: 10px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.2s;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+}
+
+    .btn-delete:hover {
+        background-color: #c0392b;
+        transform: scale(1.1);
+    }
+
+/* ===== No Data ===== */
+.text-center {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-style: italic;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 1024px) {
+    .table th, .table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .page-header h2 {
+        font-size: 26px;
+    }
+}

@@ -1,0 +1,211 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f5fbf8;
+    color: #2f3e34;
+}
+header {
+    background: #0a7c7c;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+    header h1 {
+        color: #fff;
+        font-size: 24px;
+    }
+
+nav a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+/* Hero (NEW IMAGE) */
+.help-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d') center/cover no-repeat;
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+    .help-hero h1 {
+        font-size: 38px;
+        margin-bottom: 10px;
+    }
+
+    .help-hero p {
+        font-size: 17px;
+        max-width: 650px;
+        margin: auto;
+    }
+
+/* Section */
+.section {
+    padding: 70px 40px;
+}
+
+/* Wrapper */
+.help-wrapper {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+}
+
+/* Info */
+.help-info h2 {
+    font-size: 30px;
+    color: #0a7c7c;
+    margin-bottom: 15px;
+}
+
+.help-info p {
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* Contact Cards */
+.contact-cards {
+    display: grid;
+    gap: 18px;
+}
+
+.contact-card {
+    background: #ffffff;
+    padding: 20px 22px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+    .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .contact-card span {
+        display: block;
+        font-size: 13px;
+        color: #2e8b57;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .contact-card p {
+        font-size: 15px;
+        margin: 0;
+    }
+
+/* Form */
+.help-form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+    .help-form h3 {
+        text-align: center;
+        color: #0a7c7c;
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+    .form-group label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        outline: none;
+    }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #27ae60;
+        }
+
+textarea {
+    resize: none;
+    height: 120px;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    background: #27ae60;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+    .btn:hover {
+        background: #219150;
+    }
+
+/* Thank You */
+.thank-you {
+    display: none;
+    max-width: 800px;
+    margin: 60px auto 0;
+    text-align: center;
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+    .thank-you h2 {
+        color: #27ae60;
+        margin-bottom: 15px;
+    }
+
+#thanks:target {
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .help-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .help-hero h1 {
+        font-size: 28px;
+    }
+}

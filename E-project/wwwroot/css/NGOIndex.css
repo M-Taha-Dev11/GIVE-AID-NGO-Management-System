@@ -1,0 +1,107 @@
+﻿body {
+    background: #f2f7f4;
+    font-family: Poppins, sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND CIRCLES */
+.bg-circle {
+    position: fixed;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(46,204,113,0.35), transparent 70%);
+    filter: blur(25px);
+    z-index: -1;
+}
+
+.left {
+    top: 200px;
+    left: -170px;
+}
+
+.right {
+    bottom: 150px;
+    right: -170px;
+}
+
+/* NAVBAR */
+header {
+    background: linear-gradient(90deg, #0a7c4a, #2ecc71);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+}
+
+    header h1 {
+        color: white;
+    }
+
+/* GRID */
+.container {
+    padding: 60px 20px;
+}
+
+.title {
+    text-align: center;
+    font-size: 36px;
+    color: #0a7c4a;
+    margin-bottom: 40px;
+}
+
+.ngo-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+}
+
+/* CARD */
+.ngo-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+    .ngo-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 0 30px rgba(46,204,113,.6);
+    }
+
+.ngo-icon {
+    font-size: 40px;
+}
+
+.ngo-category {
+    background: #2ecc71;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 20px;
+    display: inline-block;
+    margin: 10px 0;
+}
+
+.ngo-btn {
+    background: #0a7c4a;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* FOOTER */
+footer {
+    background: #0a7c4a;
+    color: white;
+    padding: 40px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+}

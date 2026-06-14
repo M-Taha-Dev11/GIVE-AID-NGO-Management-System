@@ -1,0 +1,138 @@
+﻿@model Microsoft.AspNetCore.Identity.IdentityUser
+
+@{
+    ViewData["Title"] = "Update User";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f3f8f6;
+    }
+
+    .admin-content {
+        max-width: 700px;
+        margin: 60px auto;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+        .page-header h2 {
+            font-size: 32px;
+            color: #2e7d32;
+        }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #4caf50;
+            box-shadow: 0 0 0 2px rgba(76,175,80,0.15);
+            outline: none;
+        }
+
+    .form-actions {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border-radius: 30px;
+        border: none;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #2e7d32, #4caf50);
+        color: #fff;
+    }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+    .btn-cancel {
+        background: #eeeeee;
+        color: #444;
+    }
+
+        .btn-cancel:hover {
+            background: #dddddd;
+        }
+</style>
+
+<div class="admin-content">
+
+    <div class="page-header">
+        <h2>Edit User</h2>
+    </div>
+
+    <form asp-action="UpdateAspNetUsers" asp-controller="Admin" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" type="email" required />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PhoneNumber"></label>
+            <input asp-for="PhoneNumber" class="form-control" type="text" />
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-save">
+                <i class="fas fa-save"></i> Update User
+            </button>
+
+            <a asp-action="ManageAspNetUsers" asp-controller="Admin" class="btn btn-cancel">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>

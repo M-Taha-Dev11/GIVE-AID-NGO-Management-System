@@ -1,0 +1,112 @@
+﻿@model E_project.Models.HomeViewModel
+
+
+
+    <link rel="stylesheet" href="~/css/indexcss.css" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+    <!-- Header -->
+    <header>
+        <h1>Give-AID</h1>
+        <nav>
+            <a asp-action="Index" asp-controller="Home">Home</a>
+            <a asp-controller="Donate" asp-action="Donate">Donate</a>
+            <a asp-controller="NGOsView" asp-action="Index">NGOs</a>
+
+            <a asp-controller="HelpCenter" asp-action="HelpCenter">Help Centre</a>
+            <a asp-controller="Home" asp-action="AboutUs">About Us</a>
+            <a asp-controller="Partners" asp-action="OurPartners">Our Partners</a>
+            <a asp-controller="Account" asp-action="Register">Register</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div>
+            <h2>Together We Can Make a Difference</h2>
+            <p>Give-AID is a non-governmental organization helping children, women, elderly, and the disabled through education, healthcare, and welfare programs.</p>
+            <a href="#" class="btn">Donate Now</a>
+            <a href="#" class="btn">Join Us</a>
+        </div>
+    </div>
+
+    <!-- Programs -->
+    <section style="background:#eef7f7">
+        <h3>Our Programmes</h3>
+        <p>Education drives, healthcare camps, skill development workshops, and welfare activities.</p>
+
+        <div class="cards">
+            @if (Model.Programs != null && Model.Programs.Any())
+            {
+                foreach (var program in Model.Programs)
+                {
+                    <div class="card">
+                        <h4>@program.ProgramName</h4>
+                        <p>@program.Description</p>
+                        <small>
+                            📍 @program.Location <br />
+                            📅 @program.ProgramDate.ToString("dd MMM yyyy")
+                        </small>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No programs available right now.</p>
+            }
+        </div>
+    </section>
+
+    
+    <!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-box">
+            <h4>About Give-AID</h4>
+            <p>
+                Give-AID is a non-governmental organization working to support
+                children, women, elderly, and disabled individuals through
+                education, healthcare, and welfare programs.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="Donate" asp-action="Donate">Donate</a></li>
+                <li><a asp-controller="NGOsView" asp-action="Index">NGOs</a></li>
+                <li><a asp-controller="Home" asp-action="AboutUs">About Us</a></li>
+                <li><a asp-controller="HelpCenter" asp-action="HelpCenter">Help Center</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-box">
+            <h4>Contact Us</h4>
+            <p>Email: info@giveaid.org</p>
+            <p>Phone: +1 234 567 890</p>
+
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Give-AID NGO | Helping Lives Together
+    </div>
+</footer>
+
+
+

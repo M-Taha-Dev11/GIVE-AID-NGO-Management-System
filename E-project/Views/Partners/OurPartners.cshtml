@@ -1,0 +1,351 @@
+﻿@model IEnumerable<E_project.Models.PartnersModel>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Partners</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons (Logos/Icons) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4faf7;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header */
+        header {
+            background: #0a7c7c;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+            header h1 {
+                color: #fff;
+                font-size: 24px;
+            }
+
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            nav a:hover {
+                text-decoration: underline;
+            }
+
+
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 45px;
+            margin: 50px auto;
+            max-width: 1100px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            text-align: center;
+            color: #0a7c4a;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            max-width: 720px;
+            margin: 0 auto 40px;
+        }
+
+        /* Partner List */
+        .partner-item {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 22px 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.35s;
+            margin-bottom: 18px;
+        }
+
+            .partner-item:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 14px 30px rgba(46,204,113,0.35);
+            }
+
+        .partner-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .partner-icon {
+            background: #eaf8f1;
+            color: #0a7c4a;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .partner-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0a7c4a;
+        }
+
+        .partner-link {
+            background: #0a7c4a;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+            .partner-link:hover {
+                background: #2ecc71;
+                color: white;
+            }
+
+        /* Button */
+        .btn-back {
+            background: #0a7c4a;
+            color: white;
+            padding: 12px 34px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+            .btn-back:hover {
+                background: #2ecc71;
+                color: white;
+            }
+
+        /* Footer */
+        footer {
+            background: #0a7c4a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 70px;
+            font-size: 14px;
+        }
+        /* Footer */
+        footer {
+            background: #0a7c7c;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Footer Boxes */
+        .site-footer .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .footer-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+            .footer-box h4 {
+                color: #ff9800;
+                margin-bottom: 15px;
+                font-size: 20px;
+            }
+
+            .footer-box p {
+                font-size: 14px;
+                line-height: 1.6;
+                opacity: 0.9;
+            }
+
+            .footer-box ul {
+                list-style: none;
+                padding: 0;
+            }
+
+                .footer-box ul li {
+                    margin-bottom: 10px;
+                }
+
+                    .footer-box ul li a {
+                        color: #ffffff;
+                        text-decoration: none;
+                        font-size: 14px;
+                        transition: color 0.3s;
+                    }
+
+                        .footer-box ul li a:hover {
+                            color: #ff9800;
+                        }
+
+        /* Social Icons */
+        .footer-social {
+            margin-top: 15px;
+        }
+
+            .footer-social a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                background: #ff9800;
+                color: #ffffff;
+                border-radius: 50%;
+                margin-right: 10px;
+                text-decoration: none;
+                transition: transform 0.3s, background 0.3s;
+            }
+
+                .footer-social a:hover {
+                    transform: scale(1.2);
+                    background: #e68900;
+                }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 14px;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Give-AID</h1>
+        <nav>
+            <a asp-action="Index" asp-controller="Home">Home</a>
+            <a asp-controller="Donate" asp-action="Donate">Donate</a>
+            <a asp-controller="NGOsView" asp-action="Index">NGOs</a>
+
+            <a asp-controller="HelpCenter" asp-action="HelpCenter">Help Centre</a>
+            <a asp-controller="Home" asp-action="AboutUs">About Us</a>
+            <a asp-controller="Partners" asp-action="OurPartners">Our Partners</a>
+            <a asp-controller="Account" asp-action="Register">Register</a>
+        </nav>
+    </header>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Our Partners</h1>
+        <p>Collaborating with trusted NGOs for a better tomorrow</p>
+    </div>
+
+    <!-- Content -->
+    <div class="main-card">
+
+        <h2 class="section-title">Partner Organizations</h2>
+        <p class="section-desc">
+            We are proud to collaborate with NGOs and organizations that share our
+            mission of empowering communities through education, skills, and
+            sustainable development.
+        </p>
+
+        <!-- Partner List -->
+        @foreach (var partner in Model)
+        {
+            <div class="partner-item">
+                <div class="partner-left">
+                    <div class="partner-icon"><i class="bi bi-people-fill"></i></div>
+                    <div class="partner-name">@partner.PartnerName</div>
+                </div>
+                <a href="@partner.Website" target="_blank" class="partner-link">
+                    Visit Website
+                </a>
+            </div>
+        }
+
+        <div class="text-center mt-4">
+            <a href="/NGOsView" class="btn-back">← Back to NGOs</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- About -->
+            <div class="footer-box">
+                <h4>About Give-AID</h4>
+                <p>
+                    Give-AID is a non-governmental organization working to support
+                    children, women, elderly, and disabled individuals through
+                    education, healthcare, and welfare programs.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Donate" asp-action="Donate">Donate</a></li>
+                    <li><a asp-controller="NGOsView" asp-action="Index">NGOs</a></li>
+                    <li><a asp-controller="Home" asp-action="AboutUs">About Us</a></li>
+                    <li><a asp-controller="HelpCenter" asp-action="HelpCenter">Help Center</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-box">
+                <h4>Contact Us</h4>
+                <p>Email: info@giveaid.org</p>
+                <p>Phone: +1 234 567 890</p>
+
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Give-AID NGO | Helping Lives Together
+        </div>
+    </footer>
+
+</body>
+</html>

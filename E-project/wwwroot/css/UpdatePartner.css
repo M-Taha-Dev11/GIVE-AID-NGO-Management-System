@@ -1,0 +1,167 @@
+﻿/* ===== Body & Container ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-content {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 40px 30px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+/* ===== Header ===== */
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+    .page-header h2 {
+        color: #2a7f62;
+        font-size: 28px;
+        margin: 15px 0 5px 0;
+    }
+
+    .page-header p {
+        color: #555;
+        font-size: 14px;
+    }
+
+.circle-icon {
+    width: 60px;
+    height: 60px;
+    background: #2a7f62;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== Back Button ===== */
+.btn-cancel-back {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background-color: #dc3545;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+    .btn-cancel-back:hover {
+        background-color: #c82333;
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(220,50,50,0.3);
+    }
+
+/* ===== Form ===== */
+.partner-form .form-group {
+    margin-bottom: 20px;
+}
+
+.partner-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.partner-form .form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+    .partner-form .form-control:focus {
+        border-color: #2a7f62;
+        box-shadow: 0 0 8px rgba(42,127,98,0.3);
+        outline: none;
+    }
+
+/* ===== Buttons ===== */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+    .btn i {
+        margin-right: 8px;
+    }
+
+/* Update Button */
+.btn-update {
+    background-color: #2a7f62;
+    color: #fff;
+}
+
+    .btn-update:hover {
+        background-color: #218838;
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(42,127,98,0.3);
+    }
+
+/* Cancel Button */
+.btn-delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+    .btn-delete:hover {
+        background-color: #c82333;
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(220,50,50,0.3);
+    }
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 768px) {
+    .admin-content {
+        padding: 30px 20px;
+    }
+
+    .page-header h2 {
+        font-size: 24px;
+    }
+
+    .circle-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+}

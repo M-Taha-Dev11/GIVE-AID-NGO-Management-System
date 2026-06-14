@@ -1,0 +1,217 @@
+﻿@model IEnumerable<E_project.Models.GalleryModel>
+
+@{
+    ViewData["Title"] = "Manage Gallery";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f3f8f6;
+    }
+
+    .admin-content {
+        max-width: 1200px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .page-header h2 {
+        font-size: 34px;
+        color: #2e7d32;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #2e7d32, #4caf50);
+        color: #fff;
+        padding: 14px 26px;
+        border-radius: 35px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-add i {
+        margin-right: 8px;
+    }
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        color: #fff;
+    }
+
+    .gallery-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .gallery-table thead {
+        background: #e8f5e9;
+    }
+
+    .gallery-table th {
+        padding: 16px;
+        color: #2e7d32;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .gallery-table td {
+        padding: 16px;
+        border-bottom: 1px solid #eeeeee;
+        vertical-align: middle;
+        color: #444;
+    }
+
+    .gallery-thumb {
+        width: 95px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-edit {
+        background: #2196f3;
+    }
+
+    .btn-edit:hover {
+        background: #1976d2;
+        transform: scale(1.08);
+    }
+
+    .btn-delete {
+        background: #e53935;
+    }
+
+    .btn-delete:hover {
+        background: #c62828;
+        transform: scale(1.08);
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 40px;
+        color: #888;
+        font-style: italic;
+    }
+</style>
+
+<div class="admin-content">
+
+    <div class="page-header">
+        <h2>Manage Gallery</h2>
+
+        <a asp-controller="Admin"
+           asp-action="AddGallery"
+           class="btn-add">
+            <i class="fas fa-plus"></i> Add Gallery Image
+        </a>
+    </div>
+
+    <table class="gallery-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NGO</th>
+                <th>Image</th>
+                <th>Caption</th>
+                <th>Uploaded At</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6" class="no-data">
+                        No gallery images found
+                    </td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var gallery in Model)
+                {
+                    <tr>
+                        <td>@gallery.ImageId</td>
+
+                        <td>@gallery.NGOId</td>
+
+                        <td>
+                            <img src="@Url.Content("~/" + gallery.ImagePath)"
+                                 class="gallery-thumb"
+                                 alt="Gallery Image" />
+                        </td>
+
+                        <td>@gallery.Caption</td>
+
+                        <td>@gallery.UploadedAt.ToString("dd-MM-yyyy")</td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a asp-controller="Admin"
+                                   asp-action="UpdateGallery"
+                                   asp-route-id="@gallery.ImageId"
+                                   class="btn btn-edit"
+                                   title="Update">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+
+                                <a asp-controller="Admin"
+                                   asp-action="DeleteGallery"
+                                   asp-route-id="@gallery.ImageId"
+                                   class="btn btn-delete"
+                                   title="Delete"
+                                   onclick="return confirm('Are you sure you want to delete this image?');">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+</div>

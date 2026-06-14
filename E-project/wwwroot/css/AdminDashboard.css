@@ -1,0 +1,229 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins',sans-serif;
+}
+
+body {
+    background: #f4fdf8;
+    color: #333;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    position: fixed;
+    background: linear-gradient(180deg,#0f9d58,#0b7d45);
+    padding: 25px 15px;
+    color: #fff;
+}
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 35px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .sidebar ul {
+        list-style: none;
+    }
+
+        .sidebar ul li {
+            padding: 14px 18px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+            .sidebar ul li i {
+                margin-right: 14px;
+            }
+
+            .sidebar ul li:hover,
+            .sidebar ul li.active {
+                background: rgba(255,255,255,0.2);
+            }
+
+/* ===== MAIN ===== */
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .profile img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        border: 2px solid #0f9d58;
+    }
+
+/* ===== CARDS ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 25px;
+    margin: 30px 0 40px;
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    position: relative;
+}
+
+    .card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 90px;
+        height: 90px;
+        background: rgba(15,157,88,0.15);
+        border-bottom-left-radius: 100%;
+    }
+
+    .card i {
+        font-size: 28px;
+        color: #0f9d58;
+    }
+
+    .card h4 {
+        margin-top: 15px;
+        font-weight: 500;
+    }
+
+    .card h2 {
+        margin-top: 10px;
+        font-size: 32px;
+        font-weight: 600;
+    }
+
+/* ===== IMPACT SECTION ===== */
+.impact-section {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 25px;
+}
+
+.impact-left,
+.impact-right {
+    background: #fff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+    .impact-left p {
+        color: #666;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+.progress-box {
+    margin-bottom: 20px;
+}
+
+    .progress-box span {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+.progress {
+    height: 12px;
+    background: #e8f5ee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg,#0f9d58,#3ad29f);
+}
+
+/* ===== ACTIVITIES ===== */
+.activity {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+    .activity:hover {
+        background: #f3fdf8;
+    }
+
+    .activity i {
+        font-size: 22px;
+        color: #0f9d58;
+        margin-top: 5px;
+    }
+
+    .activity p {
+        font-size: 14px;
+        color: #666;
+    }
+
+/* ===== RESPONSIVE ===== */
+@media(max - width:1024px) {
+    .impact-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max - width:768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .sidebar li a {
+        color: inherit;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+}

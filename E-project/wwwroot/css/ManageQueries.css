@@ -1,0 +1,103 @@
+﻿/* ===== Page Base ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f9f9;
+}
+
+/* ===== Container ===== */
+.admin-content {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* ===== Header ===== */
+.page-header h2 {
+    color: #2a7f62;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+/* ===== Table Styling ===== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+    .table thead th {
+        background-color: #e6f2e6;
+        color: #2a7f62;
+        font-weight: 600;
+        padding: 15px;
+    }
+
+    .table tbody td {
+        padding: 15px;
+        border-bottom: 1px solid #e0e0e0;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f9f1;
+    }
+
+/* ===== No Data ===== */
+.text-center {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-style: italic;
+}
+
+/* ===== Delete Button ===== */
+.btn-delete {
+    background-color: #e74c3c;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+    .btn-delete i {
+        margin-right: 5px;
+    }
+
+    .btn-delete:hover {
+        background-color: #c0392b;
+        color: #fff;
+    }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .page-header h2 {
+        font-size: 26px;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody td {
+        display: block;
+        width: 100%;
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+
+        .table tbody td::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 15px;
+            font-weight: bold;
+            text-align: left;
+            color: #2a7f62;
+        }
+}

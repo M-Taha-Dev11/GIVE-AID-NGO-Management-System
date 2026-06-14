@@ -1,0 +1,52 @@
+﻿.admin-content {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.page-header h2 {
+    color: #2a7f62;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.table th {
+    background: #e6f2e6;
+    color: #2a7f62;
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.gallery-thumb {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn-delete {
+    background-color: #e74c3c;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+    .btn-delete:hover {
+        background-color: #c0392b;
+        color: #fff;
+    }
+
+.text-center {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+}

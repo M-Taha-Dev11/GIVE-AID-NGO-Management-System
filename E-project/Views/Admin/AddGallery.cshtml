@@ -1,0 +1,171 @@
+﻿@model E_project.Models.GalleryModel
+
+@{
+    ViewData["Title"] = "Add Gallery";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f3f8f6;
+    }
+
+    .admin-content {
+        max-width: 850px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+        .page-header h2 {
+            font-size: 32px;
+            color: #2e7d32;
+        }
+
+    .btn-back {
+        text-decoration: none;
+        color: #2e7d32;
+        font-weight: 600;
+    }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+
+    .form-container {
+        background: #fafdfb;
+        padding: 30px;
+        border-radius: 18px;
+        border: 1px solid #e0eee7;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #4caf50;
+            box-shadow: 0 0 0 2px rgba(76,175,80,0.15);
+            outline: none;
+        }
+
+    input[type="file"] {
+        padding: 10px;
+        background: #fff;
+    }
+
+    .form-actions {
+        margin-top: 30px;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #2e7d32, #4caf50);
+        color: #fff;
+        padding: 14px 34px;
+        border-radius: 30px;
+        border: none;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: 0.3s;
+    }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+</style>
+
+<div class="admin-content">
+
+    <div class="page-header">
+        <h2>Add Gallery Image</h2>
+        <a asp-action="ManageGallery" class="btn-back">← Back</a>
+    </div>
+
+    <div class="form-container">
+
+        <form asp-action="AddGallery"
+              asp-controller="Admin"
+              method="post"
+              enctype="multipart/form-data">
+
+            <!-- NGO -->
+            <div class="form-group">
+                <label>NGO</label>
+                <select asp-for="NGOId" class="form-control">
+                    @foreach (var ngo in ViewBag.NGOs)
+                    {
+                        <option value="@ngo.NGOId">
+                            @ngo.NGOName
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <!-- Image -->
+            <div class="form-group">
+                <label>Image</label>
+                <input type="file"
+                       name="ImageFile"
+                       class="form-control"
+                       required />
+            </div>
+
+            <!-- Caption -->
+            <div class="form-group">
+                <label>Caption</label>
+                <input asp-for="Caption"
+                       class="form-control"
+                       placeholder="Enter image caption" />
+            </div>
+
+            <!-- Submit -->
+            <div class="form-actions">
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-plus"></i> Add Image
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

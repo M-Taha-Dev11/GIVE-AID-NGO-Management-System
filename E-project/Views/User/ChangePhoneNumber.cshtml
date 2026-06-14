@@ -1,0 +1,19 @@
+﻿@model E_project.Models.UserChangePhoneNumber
+
+@{
+    ViewData["Title"] = "Change Phone Number";
+}
+
+<h2>Change Phone Number</h2>
+
+<form asp-action="ChangePhoneNumber" method="post">
+    <div class="form-group">
+        <label>Phone Number</label>
+        <input asp-for="PhoneNumber" class="form-control" placeholder="Enter new phone number" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Update Phone Number</button>
+</form>
+
+

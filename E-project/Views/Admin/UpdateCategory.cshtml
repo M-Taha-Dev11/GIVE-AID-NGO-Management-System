@@ -1,0 +1,44 @@
+﻿@model E_project.Models.CategoryModel
+@{
+    ViewData["Title"] = "Update Category";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="~/css/UpdateCategory.css" />
+<div class="admin-content">
+
+    <div class="page-header">
+        <div class="circle-icon">
+            <i class="fas fa-edit"></i>
+        </div>
+        <h2>Update Category</h2>
+        <p>Edit the category details for your NGO programs</p>
+        <a asp-action="Categories" class="btn btn-cancel-back">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="form-container">
+        <form asp-action="UpdateCategory" method="post" class="category-form">
+            <input type="hidden" asp-for="CategoryId" />
+
+            <div class="form-group">
+                <label asp-for="CategoryName"></label>
+                <input asp-for="CategoryName" class="form-control" placeholder="Enter category name" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter category description"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-update">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a asp-action="ManageCategories" class="btn btn-delete">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</div>

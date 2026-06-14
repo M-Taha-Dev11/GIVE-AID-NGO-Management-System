@@ -1,0 +1,175 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f3f8f6;
+    }
+
+    .admin-content {
+        max-width: 1200px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+        .page-header h2 {
+            font-size: 34px;
+            color: #2e7d32;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: #e8f5e9;
+    }
+
+    th {
+        padding: 16px;
+        color: #2e7d32;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    td {
+        padding: 16px;
+        border-bottom: 1px solid #eeeeee;
+        vertical-align: middle;
+        color: #444;
+        font-size: 14px;
+    }
+
+    tr:hover {
+        background: #f9fdfb;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.3s;
+    }
+
+    .btn-update {
+        background: #2196f3;
+        color: #fff;
+    }
+
+        .btn-update:hover {
+            background: #1976d2;
+            transform: translateY(-1px);
+        }
+
+    .btn-delete {
+        background: #e53935;
+        color: #fff;
+    }
+
+        .btn-delete:hover {
+            background: #c62828;
+            transform: translateY(-1px);
+        }
+
+    .no-data {
+        text-align: center;
+        padding: 40px;
+        color: #888;
+        font-style: italic;
+    }
+
+    .text-muted {
+        color: #aaa;
+    }
+</style>
+
+<div class="admin-content">
+
+    <div class="page-header">
+        <h2>Manage Users</h2>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>User ID</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6" class="no-data">
+                        No users found
+                    </td>
+                </tr>
+            }
+            else
+            {
+                int count = 1;
+
+                foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@count</td>
+                        <td>@user.Id</td>
+                        <td>@user.UserName</td>
+                        <td>@user.Email</td>
+
+                        <td>
+                            <a asp-controller="Admin"
+                               asp-action="UpdateAspNetUsers"
+                               asp-route-id="@user.Id"
+                               class="btn btn-update">
+                                <i class="fas fa-edit"></i> Update
+                            </a>
+
+                            <a asp-controller="Admin"
+                               asp-action="DeleteAspNetUsers"
+                               asp-route-id="@user.Id"
+                               class="btn btn-delete"
+                               onclick="return confirm('Are you sure you want to delete this user?');">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </a>
+                        </td>
+
+                        <td class="text-muted">—</td>
+                    </tr>
+
+                    count++;
+                }
+            }
+        </tbody>
+    </table>
+
+</div>

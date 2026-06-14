@@ -1,0 +1,42 @@
+﻿@model E_project.Models.PartnersModel
+@{
+    ViewData["Title"] = "Add Partner";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="~/css/AddPartner.css" />
+<div class="admin-content">
+
+    <div class="page-header">
+        <div class="circle-icon">
+            <i class="fas fa-handshake"></i>
+        </div>
+        <h2>Add Partner</h2>
+        <p>Fill in the partner details to collaborate with your NGO</p>
+        <a asp-action="ManagePartners" class="btn btn-cancel-back">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="form-container">
+        <form asp-controller="Admin" asp-action="AddPartner" method="post" class="partner-form">
+            <div class="form-group">
+                <label asp-for="PartnerName"></label>
+                <input asp-for="PartnerName" class="form-control" placeholder="Enter partner name" required />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Website"></label>
+                <input asp-for="Website" class="form-control" placeholder="Enter partner website" required />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-add">
+                    <i class="fas fa-plus"></i> Add Partner
+                </button>
+                <a asp-action="ManagePartners" class="btn btn-delete">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</div> 

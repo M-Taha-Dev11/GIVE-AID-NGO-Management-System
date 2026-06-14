@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NGO Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="~/css/Login.css" />    
+</head>
+<body>
+
+<!-- Background Shapes -->
+<div class="shape green1"></div>
+<div class="shape orange1"></div>
+<div class="shape green2"></div>
+<div class="shape orange2"></div>
+
+<div class="login-container">
+    <h2>NGO Login</h2>
+    <p>Welcome back, please login to continue</p>
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+
+   
+        <p style="color:red">@ViewBag.Error</p>
+
+    <div class="footer-text">
+        Don’t have an account?
+        <a asp-action="Register" asp-controller="Account">Register</a>
+    </div>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+﻿@model IEnumerable<E_project.Models.DonationModel>
+
+@{
+    ViewData["Title"] = "Manage Donations";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<link rel="stylesheet" href="~/css/ManageDonations.css" />
+
+<div class="admin-content">
+
+    <div class="page-header">
+        <h2>Manage Donations</h2>
+        <p>View and manage all donations submitted by users</p>
+    </div>
+
+    <div class="table-container">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User ID</th>
+                    <th>NGO ID</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Card Number</th>
+                    <th>Expiry Date</th>
+                    <th>CVV</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="11" class="text-center">No donations found</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var donation in Model)
+                    {
+                        <tr>
+                            <td>@donation.DonationId</td>
+                            <td>@donation.UserId</td>
+                            <td>@donation.NGOId</td>
+                            <td><span class="badge badge-amount">Rs. @donation.Amount</span></td>
+                            <td>@donation.PaymentMethod</td>
+                            <td>
+                                <span class="badge badge-status">@donation.PaymentStatus</span>
+                            </td>
+                            <td>@donation.DonationDate.ToString("dd-MM-yyyy")</td>
+                            <td>@donation.CardNumber</td>
+                            <td>@donation.ExpiryDate</td>
+                            <td>@donation.CVV</td>
+                            <td>
+                                <a asp-controller="Admin" asp-action="DeleteDonation" asp-route-id="@donation.DonationId" class="btn-delete" onclick="return confirm('Are you sure you want to delete this donation?');">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

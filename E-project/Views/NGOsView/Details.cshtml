@@ -1,0 +1,280 @@
+﻿@model E_project.Models.NGODetailsViewModel
+
+@{
+    ViewData["Title"] = Model.NGOName;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@Model.NGOName</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4faf7;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        header {
+            background: #0a7c7c;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+            header h1 {
+                color: #fff;
+                font-size: 24px;
+            }
+
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            nav a:hover {
+                text-decoration: underline;
+            }
+
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px auto;
+            max-width: 1100px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+        }
+
+        .badge-custom {
+            background: #2ecc71;
+            padding: 7px 18px;
+            border-radius: 30px;
+            color: white;
+            font-size: 13px;
+        }
+
+        .gallery-card img {
+            height: 260px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .btn-back {
+            background: #0a7c4a;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+        }
+        /* Footer */
+        footer {
+            background: #0a7c7c;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Footer Boxes */
+        .site-footer .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .footer-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+            .footer-box h4 {
+                color: #ff9800;
+                margin-bottom: 15px;
+                font-size: 20px;
+            }
+
+            .footer-box p {
+                font-size: 14px;
+                line-height: 1.6;
+                opacity: 0.9;
+            }
+
+            .footer-box ul {
+                list-style: none;
+                padding: 0;
+            }
+
+                .footer-box ul li {
+                    margin-bottom: 10px;
+                }
+
+                    .footer-box ul li a {
+                        color: #ffffff;
+                        text-decoration: none;
+                        font-size: 14px;
+                        transition: color 0.3s;
+                    }
+
+                        .footer-box ul li a:hover {
+                            color: #ff9800;
+                        }
+
+        /* Social Icons */
+        .footer-social {
+            margin-top: 15px;
+        }
+
+            .footer-social a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                background: #ff9800;
+                color: #ffffff;
+                border-radius: 50%;
+                margin-right: 10px;
+                text-decoration: none;
+                transition: transform 0.3s, background 0.3s;
+            }
+
+                .footer-social a:hover {
+                    transform: scale(1.2);
+                    background: #e68900;
+                }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 14px;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="ngo-navbar">
+        <div class="logo">Give-AID</div>
+        <nav class="nav-links">
+            <a asp-action="Index" asp-controller="Home">Home</a>
+            <a asp-controller="Donate" asp-action="Donate">Donate</a>
+            <a asp-controller="NGOsView" asp-action="Index">NGOs</a>
+
+            <a asp-controller="HelpCenter" asp-action="HelpCenter">Help Centre</a>
+            <a asp-controller="Home" asp-action="AboutUs">About Us</a>
+            <a asp-controller="Partners" asp-action="OurPartners">Our Partners</a>
+            <a asp-controller="Account" asp-action="Register">Register</a>
+        </nav>
+    </header>
+
+    <div class="header">
+        <h1>@Model.NGOName</h1>
+    </div>
+
+    <div class="main-card">
+
+        <span class="badge-custom">@Model.CategoryName</span>
+
+        <p class="mt-3">@Model.Description</p>
+
+        <p class="text-muted">
+            📍 @Model.Address <br />
+            📧 @Model.ContactEmail <br />
+            📞 @Model.ContactPhone
+        </p>
+
+        <hr class="my-4">
+
+        <h4 class="text-success fw-bold">Image</h4>
+
+        <div class="row mt-3">
+
+            <div class="col-md-6 mx-auto">
+                <div class="gallery-card">
+                    @foreach (var img in Model.GalleryImages)
+                    {
+                                <!-- FIXED IMAGE PATH -->
+                                <img src="@Url.Content("~/" + img.ImagePath)" class="card-img-top" alt="@img.Caption" />
+                                <div class="card-body">
+                                </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a asp-controller="NGOsView" asp-action="Index" class="btn-back">
+                ← Back to NGOs
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- About -->
+            <div class="footer-box">
+                <h4>About Give-AID</h4>
+                <p>
+                    Give-AID is a non-governmental organization working to support
+                    children, women, elderly, and disabled individuals through
+                    education, healthcare, and welfare programs.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Donate" asp-action="Donate">Donate</a></li>
+                    <li><a asp-controller="NGOsView" asp-action="Index">NGOs</a></li>
+                    <li><a asp-controller="Home" asp-action="AboutUs">About Us</a></li>
+                    <li><a asp-controller="HelpCenter" asp-action="HelpCenter">Help Center</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-box">
+                <h4>Contact Us</h4>
+                <p>Email: info@giveaid.org</p>
+                <p>Phone: +1 234 567 890</p>
+
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Give-AID NGO | Helping Lives Together
+        </div>
+    </footer>
+
+</body>
+</html>

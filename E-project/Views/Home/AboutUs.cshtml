@@ -1,0 +1,150 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Give-AID</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/AboutUs.css" />
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="ngo-navbar">
+        <div class="logo">Give-AID</div>
+        <nav class="nav-links">
+            <a asp-action="Index" asp-controller="Home">Home</a>
+            <a asp-controller="Donate" asp-action="Donate">Donate</a>
+            <a asp-controller="NGOsView" asp-action="Index">NGOs</a>
+
+            <a asp-controller="HelpCenter" asp-action="HelpCenter">Help Centre</a>
+            <a asp-controller="Home" asp-action="AboutUs">About Us</a>
+            <a asp-controller="Partners" asp-action="OurPartners">Our Partners</a>
+            <a asp-controller="Account" asp-action="Register">Register</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero-image">
+        <div class="hero-overlay">
+            <h1>About Our NGO</h1>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <h2 class="highlight-title">About Us</h2>
+        <p>
+            Give-AID is a non-profit organization committed to improving lives
+            through education, healthcare, and sustainable community development.
+        </p>
+        <p>
+            We believe in transparency, compassion, and long-term impact by
+            empowering communities and individuals.
+        </p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>What We Do</h3>
+                <p>Education, healthcare, and welfare programs for communities in need.</p>
+            </div>
+
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>To uplift underprivileged communities and create equal opportunities.</p>
+            </div>
+
+            <div class="card">
+                <h3>Our Team</h3>
+                <p>Dedicated professionals and volunteers driven by humanity.</p>
+            </div>
+
+            <div class="card">
+                <h3>Career With Us</h3>
+                <p>Join us to build a meaningful career while serving society.</p>
+            </div>
+
+            <div class="card">
+                <h3>Our Achievements</h3>
+                <p>Hundreds of successful projects impacting thousands of lives.</p>
+            </div>
+
+            <div class="card">
+                <h3>Our Supporters</h3>
+                <p>Backed by donors, partners, and well-wishers worldwide.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMPACT -->
+    <div class="impact">
+        <div class="impact-container">
+            <div class="impact-card">
+                <h4>10,000+</h4>
+                <span>Lives Impacted</span>
+            </div>
+            <div class="impact-card">
+                <h4>150+</h4>
+                <span>Projects Completed</span>
+            </div>
+            <div class="impact-card">
+                <h4>500+</h4>
+                <span>Volunteers</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- About -->
+            <div class="footer-box">
+                <h4>About Give-AID</h4>
+                <p>
+                    Give-AID is a non-governmental organization working to support
+                    children, women, elderly, and disabled individuals through
+                    education, healthcare, and welfare programs.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Donate" asp-action="Donate">Donate</a></li>
+                    <li><a asp-controller="NGOsView" asp-action="Index">NGOs</a></li>
+                    <li><a asp-controller="Home" asp-action="AboutUs">About Us</a></li>
+                    <li><a asp-controller="HelpCenter" asp-action="HelpCenter">Help Center</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-box">
+                <h4>Contact Us</h4>
+                <p>Email: info@giveaid.org</p>
+                <p>Phone: +1 234 567 890</p>
+
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Give-AID NGO | Helping Lives Together
+        </div>
+    </footer>
+
+</body>
+</html>

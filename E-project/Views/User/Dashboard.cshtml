@@ -1,0 +1,59 @@
+﻿@model E_project.Models.UserDashboardModel
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Profile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/UserDashboard.css" />
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">Give-AID</div>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="User" asp-action="Dashboard">Dashboard</a>
+            <a asp-controller="Account" asp-action="Logout">Logout</a>
+        </nav>
+    </header>
+
+    <!-- EXISTING CONTENT -->
+    <div class="wrap">
+        <div class="card">
+
+            <div class="left">
+                <div class="avatar">U</div>
+                <h3>User Profile</h3>
+                <p>Basic contact information</p>
+                <a asp-controller="User" asp-action="EditProfile" class="btn">Edit Profile</a>
+            </div>
+
+            <div class="right">
+                <div class="title">Profile Details</div>
+                <div class="sub">Your registered contact information</div>
+
+                <div class="info-grid">
+                    <div class="info">
+                        <div class="k">Email Address</div>
+                        <div class="v">@Model.Email</div>
+                    </div>
+
+                    <div class="info">
+                        <div class="k">Phone Number</div>
+                        <div class="v">@Model.PhoneNumber</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

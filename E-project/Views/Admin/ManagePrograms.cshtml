@@ -1,0 +1,67 @@
+﻿@model IEnumerable<E_project.Models.ProgramsModel>
+
+@{
+    ViewBag.Title = "Manage Programs";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="~/css/ManagePrograms.css" />
+
+<div class="admin-content">
+
+    <div class="page-header">
+        <h2>Manage Programs</h2>
+        <p>View and manage all programs conducted by your NGO</p>
+    </div>
+
+    <div class="table-container">
+        <table class="program-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Program Name</th>
+                    <th>NGO ID</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center">No programs found</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var program in Model)
+                    {
+                        <tr>
+                            <td>@program.ProgramId</td>
+                            <td>
+                                <b>@program.ProgramName</b>
+                            </td>
+                            <td>@program.NGOId</td>
+                            <td>@program.Description</td>
+                            <td>@program.ProgramDate.ToString("dd/MM/yyyy")</td>
+                            <td>@program.Location</td>
+                            <td class="actions">
+                                <a asp-controller="Admin" asp-action="UpdateProgram" asp-route-id="@program.ProgramId" class="btn-edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-controller="Admin" asp-action="DeleteProgram" asp-route-id="@program.ProgramId" class="btn-delete" onclick="return confirm('Are you sure you want to delete this program?');">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                                <a asp-controller="Admin" asp-action="AddProgram" asp-route-id="@program.ProgramId" class="btn-add">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
